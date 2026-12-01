@@ -59,7 +59,7 @@
     "eslint-plugin-sonarjs": "4.2.2",
     "eslint-plugin-unicorn": "79.0.0",
     "github-slugger": "2.0.0",
-    "html-validate": "11.18.0",
+    "html-validate": "11.23.0",
     "prettier": "3.9.10",
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-tailwindcss": "0.8.1",
