@@ -9,6 +9,9 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
+      # 4.2.3 crashes `links-identical-texts-different-targets` on Astro markup.
+      - dependency-name: 'eslint-plugin-sonarjs'
+        versions: ['4.2.3']
     groups:
       astro:
         patterns:
