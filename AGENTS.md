@@ -229,8 +229,12 @@ check. All must pass before deploy. Don't merge if any is red.
   needs.
 - **`npm run test:e2e` runs Playwright over the builder**, the one part of the
   site with real client state. It tests the **built** site: `playwright.config.ts`
-  starts `npm run preview`, so run `npm run build` first or the server has
-  nothing to serve. Specs live in `e2e/` and use role-based locators, per
+  starts `npm run preview -- --ignore-lock`, so run `npm run build` first or the
+  server has nothing to serve. Since Astro 7.4.14, `astro preview` run by an AI
+  agent detaches into the background; that suits a server to browse (check it
+  with `npx astro preview status`, end it with `npx astro preview stop`) but not
+  a test runner, hence `--ignore-lock`. A background server already on 4321 is
+  reused by Playwright locally, so check `status` before trusting a run. Specs live in `e2e/` and use role-based locators, per
   Playwright's own guidance — the single exception is the file listing, which is
   raw text with no accessible representation and is reached by attribute. Two
   projects, desktop Chromium and mobile WebKit; the clipboard test is Chromium
