@@ -31,7 +31,10 @@ export default defineConfig({
     { name: 'mobile-safari', use: { ...devices['iPhone 14'] } }
   ],
   webServer: {
-    command: 'npm run preview',
+    // Astro backgrounds `preview` when it detects an AI agent and exits the
+    // parent, which Playwright reads as a crash; `--ignore-lock` keeps it in
+    // the foreground for Playwright to own.
+    command: 'npm run preview -- --ignore-lock',
     url: BASE_URL,
     timeout: 120 * 1000,
     reuseExistingServer: !process.env.CI
