@@ -162,16 +162,21 @@ check. All must pass before deploy. Don't merge if any is red.
   ignores them for every package; majors are upgraded by hand on a branch with
   the full verification run. The rule also blocks security PRs that need a
   major, so check `npm audit` and the Dependabot alerts tab when bumping.
-- **Two upgrades are held back on purpose. Don't re-propose them.**
+- **Three upgrades are held back on purpose. Don't re-propose them.**
   - `prettier-plugin-astro` stays on 0.14.x. 1.0.0 silently disables
     `prettier-plugin-tailwindcss` class sorting
     ([withastro/prettier-plugin-astro#483](https://github.com/withastro/prettier-plugin-astro/issues/483)).
     The fix is on the Tailwind side
     ([tailwindlabs/prettier-plugin-tailwindcss#473](https://github.com/tailwindlabs/prettier-plugin-tailwindcss/pull/473),
     merged, unreleased as of 0.8.1). Revisit once a release after 0.8.1 ships it.
-  - `typescript` stays on 6.x. The 7.x native port ships no programmatic API,
-    `@astrojs/check` peers `^5 || ^6`, and typescript-eslint caps below 6.1.
-    Type-checking an Astro site *is* `astro check`, so there is no partial win.
+  - `typescript` stays on 6.x. `astro check` refuses to run on 7, and
+    typescript-eslint caps below 6.1. TypeScript 7.1+ can type-check `.astro`
+    files through `@astrojs/ts-content-mapper` (experimental), but linting
+    would still need 6.x installed alongside it. Revisit once typescript-eslint
+    supports 7; Astro plans to deprecate `astro check`.
+  - `satteri` stays on 0.11.x until `@astrojs/markdown-satteri` allows 0.12.
+    It depends on `^0.11.7`, so bumping ours alone installs two copies.
+    Tracked in [withastro/astro#19142](https://github.com/withastro/astro/pull/19142).
   Also: `npm outdated` reports `eslint-plugin-astro` as behind at "1.7.0". It
   is not — 3.1.0 is latest; that line is an artefact of peer resolution.
 - **Every indexed page carries a `BreadcrumbList`**, built in
