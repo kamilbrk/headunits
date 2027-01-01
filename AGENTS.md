@@ -39,7 +39,7 @@ check. All must pass before deploy. Don't merge if any is red.
 
 ## Conventions to honor
 
-- **Node floor is `>=24.16.0`**, pinned exactly in `.nvmrc` (24.21.0) so CI
+- **Node floor is `>=24.16.0`**, pinned exactly in `.nvmrc` (24.24.0) so CI
   and local agree. The floor comes from `eslint-plugin-astro` /
   `astro-eslint-parser`, which declare `^22.22.3 || ^24.16.0 || >=26.3.0` —
   not from Astro itself, which only needs `>=22.12.0`.
